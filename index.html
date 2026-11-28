@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXT PLAN">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>NEXT PLAN</title>
+  <style>
+    :root{--bg:#f3f5f9;--card:#fff;--ink:#182235;--muted:#7b8798;--blue:#356bd6;--line:#e8edf4;--green:#159b69;--navy:#101827}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .top{background:var(--navy);color:white;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 26px 26px}
+    .topline{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:1.8px;font-size:13px;color:#c8d5e9}
+    .date{font-size:13px;color:#b8c4d5;margin-top:20px}.greeting{font-size:27px;font-weight:750;margin:7px 0}.sub{font-size:13px;color:#b8c4d5}
+    .wrap{max-width:680px;margin:auto}.content{padding:18px 16px}.card{background:var(--card);border-radius:19px;padding:17px;margin-bottom:14px;box-shadow:0 4px 18px #1b2a4410}
+    .progress-head,.section-head,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{font-size:18px;font-weight:750;margin:5px 0 13px}
+    .muted{color:var(--muted);font-size:12px}.big-number{font-size:23px;font-weight:800;color:var(--blue)}.bar{height:8px;background:#eaf0f8;border-radius:20px;overflow:hidden;margin:12px 0 7px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4d80e3,#27b68a);border-radius:20px;width:0}
+    .primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:11px 15px;font-weight:650}.secondary{background:#edf2fb;color:#2859b4;border:0;border-radius:11px;padding:10px 12px;font-weight:650}.ghost{background:transparent;border:0;color:var(--muted);padding:8px}
+    .task{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0;padding-bottom:0}.check{width:23px;height:23px;border:1.8px solid #bac5d5;border-radius:50%;background:white;flex:none;color:white}.check.done{background:var(--green);border-color:var(--green)}
+    .taskmain{min-width:0;flex:1}.taskname{font-size:14px;font-weight:650;overflow-wrap:anywhere}.taskname.done{text-decoration:line-through;color:#9aa4b2}.taskmeta{font-size:11px;color:var(--muted);margin-top:5px}.tag{font-size:10px;border-radius:20px;padding:4px 8px;background:#edf2fb;color:#4568a7;white-space:nowrap}
+    .empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#8b96a7;flex:1;max-width:150px;font-size:11px;padding:5px}.tab b{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:var(--blue);font-weight:750}
+    .page{display:none}.page.active{display:block}.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-size:12px;color:#687588;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcfe;color:var(--ink);outline:none}.field textarea{min-height:76px;resize:vertical}
+    .modal{display:none;position:fixed;inset:0;background:#10182780;z-index:10;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--bg);width:100%;max-width:680px;max-height:92dvh;overflow:auto;border-radius:23px 23px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}.sheethead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+    .actions{display:flex;gap:9px}.actions>*{flex:1}.notice{background:#fff8e7;color:#8a641b;border-radius:12px;padding:12px;font-size:12px;line-height:1.55;margin-bottom:13px}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f6f8fc;border-radius:14px;padding:14px}.stat strong{font-size:25px;display:block;margin-top:5px}.categoryline{display:flex;align-items:center;gap:9px;margin:12px 0}.categoryline .bar{flex:1;margin:0}.smallbtn{border:0;background:#f1f4f9;border-radius:9px;padding:7px 9px;color:#647187}
+    .calendarinput{padding:10px;border:1px solid var(--line);border-radius:10px;background:white}
+    @media(min-width:600px){.content{padding:22px}.modal{align-items:center}.sheet{border-radius:23px;max-height:85dvh}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="topline"><div class="brand">NEXT PLAN</div><div style="font-size:12px;color:#c8d5e9">个人计划管理</div></div>
+    <div class="date" id="todayDate"></div>
+    <div class="greeting">今天，继续向前。</div>
+    <div class="sub">把重要的事情，一件一件做好。</div>
+  </header>
+
+  <main class="content">
+    <section class="page active" id="page-home">
+      <div class="card">
+        <div class="progress-head"><div><div style="font-weight:750">今日完成进度</div><div class="muted" id="progressCaption">开始安排今天的计划</div></div><div class="big-number" id="progressText">0/0</div></div>
+        <div class="bar"><i id="progressBar"></i></div>
+      </div>
+      <div class="section-head"><div class="section-title">今日计划</div><button class="primary" onclick="openTask()">＋ 添加计划</button></div>
+      <div class="card" id="todayTasks"></div>
+      <div class="section-title">接下来</div>
+      <div class="card" id="upcomingTasks"></div>
+    </section>
+
+    <section class="page" id="page-plans">
+      <div class="section-head"><div class="section-title">计划日历</div><button class="primary" onclick="openTask()">＋ 新建</button></div>
+      <div class="card"><div class="field" style="margin:0"><label>选择日期</label><input class="calendarinput" type="date" id="filterDate" onchange="renderPlans()"></div></div>
+      <div class="card" id="dateTasks"></div>
+    </section>
+
+    <section class="page" id="page-goals">
+      <div class="section-head"><div class="section-title">目标管理</div><button class="primary" onclick="openGoal()">＋ 新目标</button></div>
+      <div class="notice">把长期目标拆成可以执行的小步骤。目标和进度仅保存在这台设备。</div>
+      <div id="goalList"></div>
+    </section>
+
+    <section class="page" id="page-me">
+      <div class="section-title">我的管理中心</div>
+      <div class="card">
+        <div class="statgrid">
+          <div class="stat"><span class="muted">累计计划</span><strong id="totalCount">0</strong></div>
+          <div class="stat"><span class="muted">已完成</span><strong id="doneCount">0</strong></div>
+          <div class="stat"><span class="muted">当前目标</span><strong id="goalCount">0</strong></div>
+          <div class="stat"><span class="muted">整体完成率</span><strong id="overallRate">0%</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">数据备份与恢复</div>
+        <p class="muted" style="line-height:1.6">导出备份会生成一个 JSON 文件。建议每周备份一次，并将文件保存到 iCloud Drive、文件 App 或电脑。恢复备份会用文件中的数据替换当前数据。</p>
+        <div class="actions"><button class="primary" onclick="exportBackup()">导出备份</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">恢复备份</button></div>
+        <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)">
+      </div>
+      <div class="card">
+        <div class="section-title">提醒与隐私</div>
+        <p class="muted" style="line-height:1.6">网页提醒受 iPhone 系统限制。打开页面期间可运行前台提醒；页面关闭或系统暂停网页后，不能保证按时触发。此版本不上传你的计划数据。</p>
+        <button class="secondary" style="width:100%" onclick="requestNotifications()">请求通知权限</button>
+        <div class="muted" id="notifyStatus" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">关于 NEXT PLAN</div>
+        <div class="muted">版本 1.0 · 本地优先 · 不需要账号</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-page="home" onclick="showPage('home',this)"><b>⌂</b>首页</button>
+  <button class="tab" data-page="plans" onclick="showPage('plans',this)"><b>▦</b>计划</button>
+  <button class="tab" data-page="goals" onclick="showPage('goals',this)"><b>◎</b>目标</button>
+  <button class="tab" data-page="me" onclick="showPage('me',this)"><b>☻</b>我的</button>
+</nav>
+
+<div class="modal" id="taskModal" onclick="if(event.target===this)closeTask()">
+  <div class="sheet">
+    <div class="sheethead"><span id="taskModalTitle">新建计划</span><button class="ghost" onclick="closeTask()">✕</button></div>
+    <form id="taskForm" onsubmit="saveTask(event)">
+      <input type="hidden" id="taskId">
+      <div class="field"><label>计划名称 *</label><input id="taskTitle" required maxlength="100" placeholder="例如：完成今日工作复盘"></div>
+      <div class="field"><label>分类</label><select id="taskCategory"><option>工作</option><option>健身</option><option>学习</option><option>生活</option></select></div>
+      <div class="field"><label>日期和时间</label><input id="taskDue" type="datetime-local" required></div>
+      <div class="field"><label>重复</label><select id="taskRepeat"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option></select></div>
+      <div class="field"><label>备注</label><textarea id="taskNotes" placeholder="补充说明（选填）"></textarea></div>
+      <div class="field"><label><input type="checkbox" id="taskReminder" checked style="width:auto;margin-right:7px">开启提醒（页面打开期间）</label></div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeTask()">取消</button><button class="primary" type="submit">保存计划</button></div>
+      <div id="deleteTaskWrap" style="display:none;margin-top:10px"><button type="button" class="ghost" style="color:#c0392b;width:100%" onclick="deleteTask()">删除这项计划</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="goalModal" onclick="if(event.target===this)closeGoal()">
+  <div class="sheet">
+    <div class="sheethead"><span id="goalModalTitle">新建目标</span><button class="ghost" onclick="closeGoal()">✕</button></div>
+    <form onsubmit="saveGoal(event)">
+      <input type="hidden" id="goalId">
+      <div class="field"><label>目标名称 *</label><input id="goalTitle" required maxlength="100" placeholder="例如：每周健身三次"></div>
+      <div class="field"><label>分类</label><select id="goalCategory"><option>工作</option><option>健身</option><option>学习</option><option>生活</option></select></div>
+      <div class="field"><label>目标周期</label><select id="goalPeriod"><option>本周</option><option>本月</option><option>本季度</option><option>今年</option><option>长期</option></select></div>
+      <div class="field"><label>完成进度（%）</label><input id="goalProgress" type="number" min="0" max="100" value="0"></div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeGoal()">取消</button><button class="primary" type="submit">保存目标</button></div>
+      <div id="deleteGoalWrap" style="display:none;margin-top:10px"><button type="button" class="ghost" style="color:#c0392b;width:100%" onclick="deleteGoal()">删除这个目标</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const DB_KEY='nextplan_v1_data';
+let db={tasks:[],goals:[]};
+let reminderTimers=new Map();
+const $=id=>document.getElementById(id);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+const localDateTime=(d)=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,16)};
+const parseDate=s=>new Date(s);
+function load(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const parsed=JSON.parse(raw);db={tasks:Array.isArray(parsed.tasks)?parsed.tasks:[],goals:Array.isArray(parsed.goals)?parsed.goals:[]}}}catch(e){alert('读取本地数据失败，请检查浏览器存储。')}}
+function persist(){localStorage.setItem(DB_KEY,JSON.stringify(db));renderAll()}
+function showPage(name,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+name).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderAll()}
+function fmtTime(d){return new Date(d).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}
+function fmtDate(d){return new Date(d).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric',weekday:'short'})}
+function isToday(d){return new Date(d).toDateString()===new Date().toDateString()}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){renderHome();renderPlans();renderGoals();renderStats();scheduleForegroundReminders()}
+function taskHTML(t){return `<div class="task"><button class="check ${t.done?'done':''}" onclick="toggleTask('${t.id}')" aria-label="完成">${t.done?'✓':''}</button><div class="taskmain" onclick="editTask('${t.id}')"><div class="taskname ${t.done?'done':''}">${escapeHTML(t.title)}</div><div class="taskmeta">${escapeHTML(t.category)} · ${fmtDate(t.due)} ${fmtTime(t.due)}${t.repeat!=='none'?' · '+(t.repeat==='daily'?'每天':'每周'):''}${t.reminder?' · ◉ 提醒':''}</div></div><button class="smallbtn" onclick="editTask('${t.id}')">编辑</button></div>`}
+function renderHome(){
+ const today=db.tasks.filter(t=>isToday(t.due));const done=today.filter(t=>t.done).length;const pct=today.length?Math.round(done/today.length*100):0;
+ $('progressText').textContent=`${done}/${today.length}`;$('progressBar').style.width=pct+'%';$('progressCaption').textContent=today.length?`今天已完成 ${pct}%`:'开始安排今天的计划';
+ $('todayTasks').innerHTML=today.length?today.sort((a,b)=>a.due-b.due).map(taskHTML).join(''):'<div class="empty">今天还没有计划<br>添加一项重要任务，开始你的第一步。</div>';
+ const upcoming=db.tasks.filter(t=>!t.done&&new Date(t.due)>new Date()&&!isToday(t.due)).sort((a,b)=>a.due-b.due).slice(0,5);
+ $('upcomingTasks').innerHTML=upcoming.length?upcoming.map(taskHTML).join(''):'<div class="empty">暂时没有待办事项</div>';
+}
+function renderPlans(){if(!$('filterDate').value)$('filterDate').value=new Date().toISOString().slice(0,10);const day=$('filterDate').value;const list=db.tasks.filter(t=>{const d=new Date(t.due);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===day}).sort((a,b)=>a.due-b.due);$('dateTasks').innerHTML=list.length?list.map(taskHTML).join(''):'<div class="empty">这一天没有安排计划</div>'}
+function renderGoals(){$('goalList').innerHTML=db.goals.length?db.goals.map(g=>`<div class="card"><div class="row"><div style="font-weight:750">${escapeHTML(g.title)}</div><button class="smallbtn" onclick="editGoal('${g.id}')">编辑</button></div><div class="muted" style="margin-top:6px">${escapeHTML(g.category)} · ${escapeHTML(g.period)}</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,Number(g.progress)||0))}%"></i></div><div class="row"><span class="muted">目标进度</span><strong>${Number(g.progress)||0}%</strong></div></div>`).join(''):'<div class="card empty">还没有长期目标，点击“新目标”添加。</div>'}
+function renderStats(){const total=db.tasks.length,done=db.tasks.filter(t=>t.done).length;$('totalCount').textContent=total;$('doneCount').textContent=done;$('goalCount').textContent=db.goals.length;$('overallRate').textContent=(total?Math.round(done/total*100):0)+'%';$('notifyStatus').textContent=('Notification'in window)?'浏览器通知状态：'+Notification.permission:'当前浏览器不支持通知 API'}
+function openTask(){ $('taskForm').reset();$('taskId').value='';$('taskModalTitle').textContent='新建计划';$('taskDue').value=localDateTime(new Date(Date.now()+30*60000));$('taskReminder').checked=true;$('deleteTaskWrap').style.display='none';$('taskModal').classList.add('show')}
+function closeTask(){$('taskModal').classList.remove('show')}
+function saveTask(e){e.preventDefault();const id=$('taskId').value;const item={id:id||uid(),title:$('taskTitle').value.trim(),category:$('taskCategory').value,due:parseDate($('taskDue').value).toISOString(),repeat:$('taskRepeat').value,notes:$('taskNotes').value,reminder:$('taskReminder').checked,done:false};if(id){const old=db.tasks.find(t=>t.id===id);item.done=old?.done||false;db.tasks=db.tasks.map(t=>t.id===id?item:t)}else db.tasks.push(item);persist();closeTask()}
+function editTask(id){const t=db.tasks.find(x=>x.id===id);if(!t)return;openTask();$('taskId').value=t.id;$('taskModalTitle').textContent='编辑计划';$('taskTitle').value=t.title;$('taskCategory').value=t.category;$('taskDue').value=localDateTime(new Date(t.due));$('taskRepeat').value=t.repeat;$('taskNotes').value=t.notes||'';$('taskReminder').checked=t.reminder;$('deleteTaskWrap').style.display='block'}
+function deleteTask(){const id=$('taskId').value;if(!confirm('确定删除这项计划？'))return;db.tasks=db.tasks.filter(t=>t.id!==id);persist();closeTask()}
+function toggleTask(id){const t=db.tasks.find(x=>x.id===id);if(t){t.done=!t.done;persist()}}
+function openGoal(){$('goalId').value='';$('goalTitle').value='';$('goalCategory').value='工作';$('goalPeriod').value='本月';$('goalProgress').value=0;$('goalModalTitle').textContent='新建目标';$('deleteGoalWrap').style.display='none';$('goalModal').classList.add('show')}
+function closeGoal(){$('goalModal').classList.remove('show')}
+function saveGoal(e){e.preventDefault();const id=$('goalId').value;const g={id:id||uid(),title:$('goalTitle').value.trim(),category:$('goalCategory').value,period:$('goalPeriod').value,progress:Math.max(0,Math.min(100,Number($('goalProgress').value)||0))};if(id)db.goals=db.goals.map(x=>x.id===id?g:x);else db.goals.push(g);persist();closeGoal()}
+function editGoal(id){const g=db.goals.find(x=>x.id===id);if(!g)return;$('goalId').value=id;$('goalTitle').value=g.title;$('goalCategory').value=g.category;$('goalPeriod').value=g.period;$('goalProgress').value=g.progress;$('goalModalTitle').textContent='编辑目标';$('deleteGoalWrap').style.display='block';$('goalModal').classList.add('show')}
+function deleteGoal(){const id=$('goalId').value;if(!confirm('确定删除这个目标？'))return;db.goals=db.goals.filter(g=>g.id!==id);persist();closeGoal()}
+function exportBackup(){const payload={app:'NEXT PLAN',version:1,exportedAt:new Date().toISOString(),...db};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='NEXT_PLAN_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
+function importBackup(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.tasks)||!Array.isArray(data.goals))throw new Error('备份文件格式不正确');if(!confirm(`备份中有 ${data.tasks.length} 项计划、${data.goals.length} 个目标。恢复将覆盖当前数据，是否继续？`))return;db={tasks:data.tasks,goals:data.goals};persist();alert('恢复成功！')}catch(err){alert('恢复失败：'+err.message)}finally{e.target.value=''}};reader.readAsText(file)}
+async function requestNotifications(){if(!('Notification'in window)){alert('此浏览器不支持网页通知。');return}const p=await Notification.requestPermission();renderStats();if(p==='granted')alert('通知权限已允许。请注意：iOS 网页在后台仍有系统限制。')}
+function scheduleForegroundReminders(){for(const [id,timer] of reminderTimers){clearTimeout(timer)}reminderTimers.clear();if(!('Notification'in window)||Notification.permission!=='granted')return;db.tasks.filter(t=>t.reminder&&!t.done&&t.repeat==='none'&&new Date(t.due)>new Date()).forEach(t=>{const delay=new Date(t.due)-Date.now();if(delay<2147480000){const timer=setTimeout(()=>{new Notification('NEXT PLAN 计划提醒',{body:t.title,tag:t.id})},delay);reminderTimers.set(t.id,timer)}})}
+function updateHeader(){$('todayDate').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+load();updateHeader();renderAll();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
